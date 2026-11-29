@@ -53,6 +53,10 @@ export PATH="$HOME/go/bin:$PATH"
 # Add Proton pass cli to PATH
 export PATH="$HOME/.local/bin:$PATH"
 
+if [ -n "$REX_BIN_DIR" ]; then
+  export PATH="$REX_BIN_DIR:$PATH"
+fi
+
 # Section: Tool Initialization
 # Note: ---- FZF -----
 
@@ -172,4 +176,3 @@ alias -g C='| pbcopy'
 # bindkey '^[[B' history-search-forward
 
 eval "$(tirith init --shell zsh)"
-
