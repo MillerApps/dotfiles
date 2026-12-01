@@ -13,7 +13,7 @@
         "tabiew"
         "otree"
         "FelixKratz/formulae/borders"
-        "opencode"
+        "anomalyco/tap/opencode-v2"
         "ripgrep"
         "fd"
         "colima"
@@ -63,8 +63,6 @@
         "claude"
         # Terminal-based AI coding assistant
         "claude-code"
-        # Screen capturing tool
-        "cleanshot"
         # OpenAI's coding agent that runs in your terminal
         "codex"
         # Menu bar usage monitor for Codex and Claude
@@ -131,8 +129,6 @@
         "ollama-app"
         # Verify system files structure, run miscellaneous maintenance and more
         "onyx"
-        # AI coding agent desktop client
-        "opencode-desktop"
         # WebKit based web browser
         "orion"
         # Client for Proton Drive

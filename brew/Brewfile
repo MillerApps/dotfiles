@@ -61,8 +61,8 @@ brew "tldr"
 brew "viu"
 # Library to create, extract, and modify Windows Imaging files
 brew "wimlib"
-# The AI coding agent built for the terminal.
-brew "anomalyco/tap/opencode"
+# The AI coding agent built for the terminal (v2).
+brew "anomalyco/tap/opencode-v2"
 # A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.
 brew "charmbracelet/tap/crush"
 # A window border system for macOS
@@ -101,8 +101,6 @@ cask "chatgpt"
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
-# Screen capturing tool
-cask "cleanshot"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # Menu bar usage monitor for Codex and Claude
@@ -167,8 +165,6 @@ cask "obsidian"
 cask "ollama-app"
 # Verify system files structure, run miscellaneous maintenance and more
 cask "onyx"
-# AI coding agent desktop client
-cask "opencode-desktop"
 # WebKit based web browser
 cask "orion"
 # Client for Proton Drive
