@@ -56,6 +56,7 @@ in {
       ".wezterm.lua".source = self + "/../.wezterm.lua";
       # ".config/nvim".source = self + "/../nvim";
       ".config/zellij".source = self + "/../zellij";
+      ".config/rex".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/rex";
     };
     activation = {
       # Home Manager refuses to clobber existing symlinks. Our custom

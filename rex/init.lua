@@ -1,0 +1,18 @@
+rex.bind("cmd+k", "com.superlogical.terminal.clear")
+rex.bind("shift+cmd+k", "session.switch")
+rex.bind("ctrl+alt+s", "session.new.on_host")
+rex.bind("ctrl+alt+d", "session.close")
+
+rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
+rex.bind("ctrl+shift+p", "client.tab.previous")
+rex.bind("ctrl+shift+n", "client.tab.next")
+rex.bind("ctrl+shift+t", "client.tab.new")
+rex.bind("ctrl+shift+w", "client.tab.close")
+rex.bind("ctrl+\\", "pane.split", { direction = "right" })
+rex.bind("ctrl+-", "pane.split", { direction = "down" })
+rex.bind("ctrl+shift+z", "pane.zoom")
+
+rex.bind("ctrl+h", "pane.focus", { direction = "left" })
+rex.bind("ctrl+j", "pane.focus", { direction = "down" })
+rex.bind("ctrl+k", "pane.focus", { direction = "up" })
+rex.bind("ctrl+l", "pane.focus", { direction = "right" })
