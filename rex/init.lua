@@ -1,6 +1,6 @@
 rex.bind("cmd+k", "com.superlogical.terminal.clear")
-rex.bind("shift+cmd+k", "session.switch")
-rex.bind("ctrl+alt+s", "session.new.on_host")
+rex.bind("shift+cmd+k", "session.new.on_host")
+rex.bind("ctrl+alt+s", "session.switch")
 rex.bind("ctrl+alt+d", "session.close")
 
 rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
