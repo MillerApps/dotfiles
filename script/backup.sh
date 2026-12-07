@@ -58,7 +58,7 @@ else
 fi
 
 # Run the brew bundle dump
-cd "$BREW_BACKUP_DIR" && brew bundle dump --describe --force --no-restart && echo "DUMPING SUCCESSFUL"
+cd "$BREW_BACKUP_DIR" && brew bundle dump --force --no-restart && echo "DUMPING SUCCESSFUL"
 
 # Git commit for Brewfile
 cd "$BASE_BACKUP_DIR" || exit 1

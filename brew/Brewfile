@@ -1,6 +1,5 @@
 tap "anomalyco/tap", trusted: true
 tap "charmbracelet/tap", trusted: true
-tap "deskflow/tap", trusted: true
 tap "felixkratz/formulae", trusted: true
 tap "millerapps/paneru", "https://github.com/MillerApps/homebrew-paneru", trusted: true
 tap "nikitabobko/tap", trusted: true
@@ -54,8 +53,6 @@ brew "superfile"
 brew "tabiew"
 # General purpose fuzzy finder TUI
 brew "television"
-# Simplified and community-driven man pages
-brew "tldr"
 # Simple terminal image viewer written in Rust
 brew "viu"
 # Library to create, extract, and modify Windows Imaging files
@@ -82,8 +79,6 @@ cask "nikitabobko/tap/aerospace", trusted: true
 cask "airbuddy"
 # Menu bar tool to limit maximum charging percentage
 cask "aldente"
-# Enable Windows-like alt-tab
-cask "alt-tab"
 # Application uninstaller
 cask "appcleaner"
 # Tool to flash OS images to SD cards & USB drives
@@ -120,8 +115,6 @@ cask "element"
 cask "ente"
 # Desktop client for Ente Auth
 cask "ente-auth"
-# Per-application volume mixer, equalizer, and audio router
-cask "finetune"
 cask "font-jetbrains-mono-nerd-font"
 cask "font-meslo-lg-nerd-font"
 cask "font-monaspice-nerd-font"
@@ -136,8 +129,6 @@ cask "helium-browser"
 cask "homerow"
 # Free and open-source media player
 cask "iina"
-# Menu bar manager
-cask "jordanbaird-ice"
 # Keyboard customiser
 cask "karabiner-elements"
 # Open-source keystroke visualiser
@@ -152,8 +143,6 @@ cask "localsend"
 cask "logi-options+"
 # Tool to control external monitor brightness & volume
 cask "monitorcontrol"
-# Smooths scrolling and set mouse scroll directions independently
-cask "mos@beta"
 # VPN client
 cask "mullvad-vpn"
 # Free and open-source RSS reader
