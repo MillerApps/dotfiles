@@ -36,9 +36,6 @@ plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
 
-# Enable vi keybindings after Oh My Zsh sets its defaults.
-bindkey -v
-
 # Section: Environment and Paths
 # Note: Homebrew
 export PATH="/opt/homebrew/bin:$PATH"
