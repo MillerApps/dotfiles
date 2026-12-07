@@ -95,8 +95,8 @@
         "iina"
         # Free and open-source image editor
         "gimp"
-        # Grok desktop client
-        "grok-bot"
+        # Hermes desktop client
+        "hermes-desktop"
         # Chromium-based web browser
         "helium-browser"
         # GUI for browsing Homebrew packages
