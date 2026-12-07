@@ -53,6 +53,8 @@ brew "superfile"
 brew "tabiew"
 # General purpose fuzzy finder TUI
 brew "television"
+# Official tldr client written in Rust
+brew "tlrc"
 # Simple terminal image viewer written in Rust
 brew "viu"
 # Library to create, extract, and modify Windows Imaging files

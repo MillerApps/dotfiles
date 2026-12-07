@@ -19,6 +19,7 @@
         "colima"
         "docker"
         "gowall"
+        "tlrc"
         "taproom"
         "nmap"
       ];
