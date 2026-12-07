@@ -2,7 +2,6 @@ tap "anomalyco/tap", trusted: true
 tap "charmbracelet/tap", trusted: true
 tap "deskflow/tap", trusted: true
 tap "felixkratz/formulae", trusted: true
-tap "gromgit/brewtils", trusted: true
 tap "millerapps/paneru", "https://github.com/MillerApps/homebrew-paneru", trusted: true
 tap "nikitabobko/tap", trusted: true
 tap "sheeki03/tap", trusted: true
@@ -68,7 +67,7 @@ brew "charmbracelet/tap/crush"
 # A window border system for macOS
 brew "felixkratz/formulae/borders", trusted: true
 # Interactive TUI for Homebrew
-brew "gromgit/brewtils/taproom", trusted: true
+brew "taproom"
 # A sliding, tiling window manager for MacOS.
 brew "millerapps/paneru/paneru"
 # Terminal security - catches homograph attacks, pipe-to-shell, ANSI injection

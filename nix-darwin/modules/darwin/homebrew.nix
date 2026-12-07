@@ -19,12 +19,11 @@
         "colima"
         "docker"
         "gowall"
-        "gromgit/brewtils/taproom"
+        "taproom"
         "nmap"
       ];
       taps = [
         "FelixKratz/formulae"
-        "gromgit/brewtils"
         "nikitabobko/tap"
         "steipete/tap"
         "theboredteam/boring-notch"
