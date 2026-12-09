@@ -1,11 +1,17 @@
+tap "abue-ammar/tinycast", trusted: true
 tap "anomalyco/tap", trusted: true
 tap "charmbracelet/tap", trusted: true
+tap "ddalcu/mlx-serve", "https://github.com/ddalcu/mlx-serve", trusted: true
 tap "felixkratz/formulae", trusted: true
+tap "fif7y/tap", trusted: { casks: ["pelmet"] }
+tap "gromgit/brewtils", trusted: true
+tap "lab421/tap"
 tap "millerapps/paneru", "https://github.com/MillerApps/homebrew-paneru", trusted: true
+tap "mkb79/tap"
 tap "nikitabobko/tap", trusted: true
 tap "sheeki03/tap", trusted: true
 tap "steipete/tap", trusted: true
-tap "surgedm/tap", "https://github.com/SurgeDM/homebrew-tap.git"
+tap "surgedm/tap", "https://github.com/SurgeDM/homebrew-tap.git", trusted: true
 tap "theboredteam/boring-notch", trusted: true
 # Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
@@ -15,6 +21,8 @@ brew "cowsay"
 brew "docker"
 # Command-line DNS Client for Humans
 brew "doggo"
+# Disk Usage/Free Utility - a better 'df' alternative
+brew "duf"
 # Utility for exporting data from Ente and decrypt the export from Ente Auth
 brew "ente-cli"
 # Like neofetch, but much faster because written mostly in C
@@ -39,6 +47,8 @@ brew "otree"
 brew "pngquant"
 # Terminal slideshow tool
 brew "presenterm"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Powerful, clean, object-oriented scripting language
@@ -51,6 +61,8 @@ brew "sniffnet"
 brew "superfile"
 # TUI to view and query tabular files (CSV,TSV, Parquet, etc.)
 brew "tabiew"
+# Interactive TUI for Homebrew
+brew "taproom"
 # General purpose fuzzy finder TUI
 brew "television"
 # Official tldr client written in Rust
@@ -59,14 +71,12 @@ brew "tlrc"
 brew "viu"
 # Library to create, extract, and modify Windows Imaging files
 brew "wimlib"
-# The AI coding agent built for the terminal (v2).
-brew "anomalyco/tap/opencode-v2"
+# OpenCode V2 - the AI coding agent for the terminal
+brew "anomalyco/tap/opencode-v2", trusted: true
 # A powerful terminal-based AI assistant for developers, providing intelligent coding assistance directly in your terminal.
 brew "charmbracelet/tap/crush"
 # A window border system for macOS
 brew "felixkratz/formulae/borders", trusted: true
-# Interactive TUI for Homebrew
-brew "taproom"
 # A sliding, tiling window manager for MacOS.
 brew "millerapps/paneru/paneru"
 # Terminal security - catches homograph attacks, pipe-to-shell, ANSI injection
@@ -75,6 +85,8 @@ brew "sheeki03/tap/tirith"
 brew "steipete/tap/gifgrep"
 # Privacy-focused app for managing your finances
 cask "actual"
+# Apple TV Aerial screensaver
+cask "aerial"
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace", trusted: true
 # AirPods companion app
@@ -87,10 +99,12 @@ cask "appcleaner"
 cask "balenaetcher"
 # 3D model slicing software for 3D printers, maintained by Bambu Lab
 cask "bambu-studio"
+# Online gaming platform
+cask "battle-net"
 # Graphical configurator for Dygma Raise keyboards
 cask "bazecor"
 # Not so boring notch That Rocks
-cask "theboredteam/boring-notch/boring-notch"
+cask "theboredteam/boring-notch/boring-notch", trusted: true
 # OpenAI's official ChatGPT desktop app
 cask "chatgpt"
 # Anthropic's official Claude AI desktop app
@@ -100,13 +114,15 @@ cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # Menu bar usage monitor for Codex and Claude
-cask "steipete/tap/codexbar"
+cask "steipete/tap/codexbar", trusted: true
 # Server and cloud storage browser
 cask "cyberduck"
 # Convert potentially dangerous PDFs or Office documents into safe PDFs
 cask "dangerzone"
 # Virtual monitor for screen sharing
 cask "deskpad"
+# Menu bar manager
+cask "dimble"
 # Downloads videos from different websites
 cask "downie"
 # Productivity app
@@ -117,16 +133,30 @@ cask "element"
 cask "ente"
 # Desktop client for Ente Auth
 cask "ente-auth"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
+# Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
+# Monaspace patched with Nerd Fonts developer icons
 cask "font-monaspice-nerd-font"
+# Roboto Mono patched with Nerd Fonts developer icons
 cask "font-roboto-mono-nerd-font"
+# File-automation app that watches folders and runs rules
+cask "lab421/tap/forel", trusted: true
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Free and open-source image editor
 cask "gimp"
+# AI teammates that work across your apps and tools
+cask "grok-bot"
 # Chromium-based web browser
 cask "helium-browser"
+# Open-source desktop AI agent
+cask "hermes-desktop"
+# Local voice dictation
+cask "anomalyco/tap/hex", trusted: true
+# Homebrew's official GUI
+cask "homebrew-app"
 # Keyboard shortcuts for every button on your screen
 cask "homerow"
 # Free and open-source media player
@@ -143,6 +173,12 @@ cask "legcord"
 cask "localsend"
 # Software for Logitech devices
 cask "logi-options+"
+# Screenshot and screen recording tool
+cask "macshot"
+# Tool to create bootable USB installers
+cask "macusb"
+# Native LLM server with OpenAI and Anthropic compatible APIs
+cask "ddalcu/mlx-serve/mlx-serve"
 # Tool to control external monitor brightness & volume
 cask "monitorcontrol"
 # VPN client
@@ -175,8 +211,7 @@ cask "raycast"
 cask "rustdesk"
 # Instant messaging application focusing on security
 cask "signal"
-# Network toolbox
-cask "surge"
+cask "surge-downloader/tap/surge"
 # Real time file synchronisation software
 cask "syncthing-app"
 # Mesh VPN based on WireGuard
@@ -189,6 +224,10 @@ cask "tor-browser"
 cask "transmission"
 # Virtual machines UI using QEMU
 cask "utm"
+# Application launcher and command palette
+cask "vicinae"
+# Menu bar toolkit with keep-awake, system monitor and volume mixer
+cask "vorssaint"
 # Wine wrapper built with SwiftUI
 cask "whisky"
 # Network protocol analyzer
@@ -200,6 +239,7 @@ cask "zen"
 mas "Affinity Designer 2", id: 1616831348
 mas "Affinity Photo 2", id: 1616822987
 mas "Affinity Publisher 2", id: 1606941598
+mas "Blankie", id: 6740096581
 mas "Calcbot", id: 931657367
 mas "Dark Reader for Safari", id: 1438243180
 mas "Deliveries", id: 290986013
@@ -212,6 +252,7 @@ mas "Ivory", id: 6444602274
 mas "Keka", id: 470158793
 mas "Keynote", id: 409183694
 mas "Markdown Preview", id: 6739955340
+mas "Menu Drop", id: 6754022187
 mas "Numbers", id: 361304891
 mas "Pages", id: 409201541
 mas "Pages", id: 361309726
