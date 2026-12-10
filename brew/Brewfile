@@ -12,6 +12,7 @@ tap "nikitabobko/tap", trusted: true
 tap "sheeki03/tap", trusted: true
 tap "steipete/tap", trusted: true
 tap "surgedm/tap", "https://github.com/SurgeDM/homebrew-tap.git", trusted: true
+tap "teddychan/tap"
 tap "theboredteam/boring-notch", trusted: true
 # Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
@@ -79,8 +80,6 @@ brew "charmbracelet/tap/crush"
 brew "felixkratz/formulae/borders", trusted: true
 # A sliding, tiling window manager for MacOS.
 brew "millerapps/paneru/paneru"
-# Terminal security - catches homograph attacks, pipe-to-shell, ANSI injection
-brew "sheeki03/tap/tirith"
 # Grep the GIF. Stick the landing
 brew "steipete/tap/gifgrep"
 # Privacy-focused app for managing your finances
@@ -95,8 +94,6 @@ cask "airbuddy"
 cask "aldente"
 # Application uninstaller
 cask "appcleaner"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
 # 3D model slicing software for 3D printers, maintained by Bambu Lab
 cask "bambu-studio"
 # Online gaming platform
@@ -133,6 +130,8 @@ cask "element"
 cask "ente"
 # Desktop client for Ente Auth
 cask "ente-auth"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
 # JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Meslo LG patched with Nerd Fonts developer icons
