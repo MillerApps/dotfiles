@@ -1,6 +1,7 @@
 [options]
 focus_follows_mouse = true
 mouse_follows_focus = true
+horizontal_mouse_warp = -1
 
 # AeroSpace had outer gaps = 10
 [padding]
@@ -13,7 +14,7 @@ right = 10
 # --------------------------
 # Layout / fullscreen
 # --------------------------
-window_fullwidth = "alt + ctrl - f"
+window_fullwidth = "alt + ctrl + shift - f"
 
 # --------------------------
 # Focus (hjkl)
@@ -56,14 +57,8 @@ window_virtualmovenum_5 = "alt + ctrl + shift - b"
 # --------------------------
 # Service-mode-ish replacements
 # --------------------------
-# esc = reload-config + exit mode (Paneru is single-mode; restart is closest)
-restart = "esc"
-
-# r = flatten-workspace-tree (closest "reset-ish")
-window_balance = "r"
-
 # f = toggle floating/tiling
-window_manage = "f"
+window_manage = "alt + ctrl - f"
 
 # backspace = close all but current (no direct equivalent; omitted)
 
@@ -71,7 +66,6 @@ window_manage = "f"
 window_stack = "alt + ctrl + shift - semicolon"
 
 # Optional extras to mirror AeroSpace conveniences
-window_unstack = "shift - semicolon"
 window_tabbeddisplay = "alt + ctrl - comma"
 overview = "alt + ctrl - slash"
 
