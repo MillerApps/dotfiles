@@ -1,7 +1,7 @@
 [options]
 focus_follows_mouse = true
 mouse_follows_focus = true
-horizontal_mouse_warp = -1
+horizontal_mouse_warp = 1
 
 # AeroSpace had outer gaps = 10
 [padding]

@@ -47,6 +47,7 @@ in {
       # Possible fix is to run `nix-collect-garbage -d` to clear
       # nix cache
       ".zshrc".source = self + "/../.zshrc";
+      ".paneru".source = self + "/../paneru/paneru.toml";
       ".config/ghostty".source = self + "/../ghostty";
       ".config/paneru".source = self + "/../paneru";
       ".p10k.zsh".source = self + "/../.p10k.zsh";
