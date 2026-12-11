@@ -73,6 +73,11 @@ paneru.setup {
       title = ".*",
       floating = true,
     },
+    system_settings = {
+      bundle_id = "com.apple.systempreferences",
+      title = ".*",
+      floating = true,
+    },
     ghostty = {
       bundle_id = "com.mitchellh.ghostty",
       title = ".*",
