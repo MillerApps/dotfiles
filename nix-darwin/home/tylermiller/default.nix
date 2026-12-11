@@ -48,6 +48,7 @@ in {
       # nix cache
       ".zshrc".source = self + "/../.zshrc";
       ".config/ghostty".source = self + "/../ghostty";
+      ".config/paneru".source = self + "/../paneru";
       ".p10k.zsh".source = self + "/../.p10k.zsh";
       ".config/yazi".source = self + "/../yazi";
       # Keep Karabiner's config in the repo, but out of the Nix store so
