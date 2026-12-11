@@ -44,6 +44,8 @@ brew "nmap"
 brew "nvm"
 # Command-line tool to view objects (JSON/YAML/TOML) in TUI tree widget
 brew "otree"
+# Sliding, tiling window manager for MacOS
+brew "paneru"
 # PNG image optimizing utility
 brew "pngquant"
 # Terminal slideshow tool
@@ -78,8 +80,6 @@ brew "anomalyco/tap/opencode-v2", trusted: true
 brew "charmbracelet/tap/crush"
 # A window border system for macOS
 brew "felixkratz/formulae/borders", trusted: true
-# A sliding, tiling window manager for MacOS.
-brew "millerapps/paneru/paneru"
 # Grep the GIF. Stick the landing
 brew "steipete/tap/gifgrep"
 # Privacy-focused app for managing your finances
@@ -210,6 +210,8 @@ cask "raycast"
 cask "rustdesk"
 # Instant messaging application focusing on security
 cask "signal"
+# Parametric 3D CAD modeller
+cask "solidcraft"
 cask "surge-downloader/tap/surge"
 # Real time file synchronisation software
 cask "syncthing-app"
