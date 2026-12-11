@@ -9,16 +9,6 @@ bottom = 10
 left = 10
 right = 10
 
-# AeroSpace border script equivalent
-[decorations.active.border]
-enabled = true
-# 0xfffab387 -> #fab387, 0xffb4befe -> #b4befe
-color = "#fab387"
-color_night = "#b4befe"
-opacity = 1.0
-width = 5.0
-radius = "auto"
-
 [bindings]
 # --------------------------
 # Layout / fullscreen
