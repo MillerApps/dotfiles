@@ -31,7 +31,6 @@ paneru.setup {
 
     ["window step shrink"] = "alt + ctrl + shift - minus",
     ["window step grow"] = "alt + ctrl + shift - equal",
-    ["window balance"] = "alt + ctrl - backslash",
 
     ["window virtualnum 1"] = "alt + ctrl - 1",
     ["window virtualnum 2"] = "alt + ctrl - 2",
@@ -85,6 +84,14 @@ paneru.setup {
     },
   },
 }
+
+paneru.bind("alt + ctrl - backslash", function(ws)
+  local columns = ws:columns()
+  for _, column in ipairs(columns) do
+    ws = ws:width(column[1], 1 / #columns)
+  end
+  return ws
+end)
 
 local function ensure_single_window_fullwidth(_, ws)
   local current_ws = ws:current()
