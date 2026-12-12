@@ -77,6 +77,8 @@
         "downie"
         # Menu bar manager
         "dimble"
+        # Discord client for gamers
+        "discord"
         # Productivity app
         "dropzone"
         # Matrix collaboration client
@@ -109,8 +111,6 @@
         "keycastr"
         # Utility that shows the latest app updates
         "latest"
-        # Custom Discord client
-        "legcord"
         # Open-source cross-platform alternative to AirDrop
         "localsend"
         # Software for Logitech devices
