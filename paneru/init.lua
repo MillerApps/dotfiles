@@ -31,6 +31,7 @@ paneru.setup {
 
     ["window step shrink"] = "alt + ctrl + shift - minus",
     ["window step grow"] = "alt + ctrl + shift - equal",
+    ["window balance"] = "alt + ctrl - backslash",
 
     ["window virtualnum 1"] = "alt + ctrl - 1",
     ["window virtualnum 2"] = "alt + ctrl - 2",
