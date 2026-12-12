@@ -8,7 +8,7 @@ This is the short version. The full reference still lives in [`README.md`](./REA
 
 | Keybind | Action |
 |---------|--------|
-| `<C-h>` / `<C-j>` / `<C-k>` / `<C-l>` | Move between splits |
+| `<C-S-h>` / `<C-S-j>` / `<C-S-k>` / `<C-S-l>` | Move between splits |
 | `<C-s>` | Save file |
 | `<C-x>` | Save and quit |
 | `<C-q>` | Quit all |
@@ -129,5 +129,5 @@ These are available after an LSP attaches to the current buffer.
 | Insert | `<A-j>` | Move current line down and return to insert mode |
 | Insert | `<A-k>` | Move current line up and return to insert mode |
 | Insert | `<A-l>` | Indent current line right and return to insert mode |
-| Insert | `<C-j>` | Accept Copilot suggestion |
+| Insert | `<M-CR>` | Accept Copilot suggestion |
 | Visual | `<leader>fc` | Create a code image with Freeze |

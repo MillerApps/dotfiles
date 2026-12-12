@@ -571,10 +571,10 @@ For a shorter version grouped by daily use, see the [Neovim Keybind Cheat Sheet]
 | Normal | `]d` | Go to next diagnostic |
 | Normal | `<leader>e` | Show diagnostic float |
 | Normal | `<leader>q` | Open diagnostic quickfix list |
-| Normal | `<C-h>` | Move focus to the left split |
-| Normal | `<C-l>` | Move focus to the right split |
-| Normal | `<C-j>` | Move focus to the lower split |
-| Normal | `<C-k>` | Move focus to the upper split |
+| Normal | `<C-S-h>` | Move focus to the left split |
+| Normal | `<C-S-l>` | Move focus to the right split |
+| Normal | `<C-S-j>` | Move focus to the lower split |
+| Normal | `<C-S-k>` | Move focus to the upper split |
 | Normal | `<A-h>` | Indent current line left |
 | Normal | `<A-j>` | Move current line down |
 | Normal | `<A-k>` | Move current line up |
@@ -590,7 +590,7 @@ For a shorter version grouped by daily use, see the [Neovim Keybind Cheat Sheet]
 | Normal | `<C-s>` | Save file |
 | Normal | `<C-x>` | Save and quit |
 | Normal | `<C-q>` | Quit all |
-| Insert | `<C-j>` | Accept Copilot suggestion |
+| Insert | `<M-CR>` | Accept Copilot suggestion |
 | Normal | `<leader>l` | Open `:Lazy` |
 
 ### File Trees and File Managers
