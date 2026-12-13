@@ -9,6 +9,11 @@ paneru.setup {
     horizontal_mouse_warp = 1,
   },
 
+  -- Clamp the strip to the viewport after a resize or a swipe.
+  swipe = {
+    continuous = false,
+  },
+
   padding = {
     top = 10,
     bottom = 10,
@@ -90,8 +95,22 @@ local function equalize(ws, columns)
     return
   end
   local ratio = 1 / math.min(#columns, max_visible_columns)
+  local focused = ws:focused()
+  local refocus = false
   for _, column in ipairs(columns) do
-    ws = ws:width(column[1], ratio)
+    local target = column[1]
+    for _, id in ipairs(column) do
+      if id == focused then
+        target = id
+        refocus = true
+        break
+      end
+    end
+    ws = ws:width(target, ratio)
+  end
+  -- Ask Paneru to realign even when closing a fourth column kept the same widths.
+  if refocus then
+    return ws:focus(focused)
   end
   return ws
 end
