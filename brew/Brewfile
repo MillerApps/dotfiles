@@ -34,6 +34,8 @@ brew "fd"
 brew "ffmpeg"
 # Tool to convert a Wallpaper's color scheme / palette
 brew "gowall"
+# Client library for huggingface.co hub
+brew "hf"
 # Mac App Store command-line interface
 brew "mas"
 # Deep clean and optimize your Mac
@@ -122,6 +124,8 @@ cask "dangerzone"
 cask "deskpad"
 # Menu bar manager
 cask "dimble"
+# Voice and text chat software
+cask "discord"
 # Downloads videos from different websites
 cask "downie"
 # Productivity app
@@ -168,8 +172,6 @@ cask "karabiner-elements"
 cask "keycastr"
 # Utility that shows the latest app updates
 cask "latest"
-# Custom Discord client
-cask "legcord"
 # Open-source cross-platform alternative to AirDrop
 cask "localsend"
 # Software for Logitech devices
