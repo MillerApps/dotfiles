@@ -1,6 +1,6 @@
 -- Paneru Lua config (authoritative when this file exists)
--- Mirrors paneru.toml settings and adds: auto-fullwidth when only one
--- managed tiled window remains in the current virtual workspace.
+-- Equalize tiled columns when the layout changes, then scroll beyond the limit.
+local max_visible_columns = 3
 
 paneru.setup {
   options = {
@@ -85,49 +85,59 @@ paneru.setup {
   },
 }
 
-paneru.bind("alt + ctrl - backslash", function(ws)
-  local columns = ws:columns()
+local function equalize(ws, columns)
+  if #columns == 0 then
+    return
+  end
+  local ratio = 1 / math.min(#columns, max_visible_columns)
   for _, column in ipairs(columns) do
-    ws = ws:width(column[1], 1 / #columns)
+    ws = ws:width(column[1], ratio)
   end
   return ws
-end)
-
-local function ensure_single_window_fullwidth(_, ws)
-  local current_ws = ws:current()
-  if not current_ws then
-    return
-  end
-
-  local windows = ws:workspace_windows(current_ws) or {}
-  local managed_tiled = {}
-  for _, win in ipairs(windows) do
-    if win.managed and not win.floating then
-      table.insert(managed_tiled, win)
-    end
-  end
-
-  if #managed_tiled ~= 1 then
-    return
-  end
-
-  local win = managed_tiled[1]
-  local display = ws:display_of(win.id)
-  if not display or not display.width or display.width <= 0 then
-    return
-  end
-
-  local win_width = (win.frame and win.frame.width) or 0
-  local ratio = win_width / display.width
-  if ratio >= 0.98 then
-    return
-  end
-
-  return ws:width(win.id, 1.0):focus(win.id)
 end
 
-paneru.on("window_spawned", ensure_single_window_fullwidth)
-paneru.on("window_destroyed", ensure_single_window_fullwidth)
-paneru.on("window_moved", ensure_single_window_fullwidth)
-paneru.on("space_changed", ensure_single_window_fullwidth)
+paneru.bind("alt + ctrl - backslash", function(ws)
+  return equalize(ws, ws:columns())
+end)
+
+-- Ignore focus, geometry and ordering changes so manual widths survive them.
+local layouts = {}
+
+local function equalize_on_change(_, ws)
+  local workspace = ws:current()
+  if not workspace then
+    return
+  end
+
+  local key
+  for _, display in ipairs(ws:displays()) do
+    if display.active then
+      key = display.id .. ":" .. workspace
+      break
+    end
+  end
+  if not key then
+    return
+  end
+
+  local columns = ws:columns()
+  local groups = {}
+  for i, column in ipairs(columns) do
+    table.sort(column)
+    groups[i] = table.concat(column, ",")
+  end
+  table.sort(groups)
+  local layout = table.concat(groups, "|")
+  if layouts[key] == layout then
+    return
+  end
+  layouts[key] = layout
+  return equalize(ws, columns)
+end
+
+paneru.on("window_spawned", equalize_on_change)
+paneru.on("window_destroyed", equalize_on_change)
+paneru.on("window_moved", equalize_on_change)
+paneru.on("window_focused", equalize_on_change)
+paneru.on("space_changed", equalize_on_change)
 
