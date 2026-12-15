@@ -63,6 +63,11 @@ paneru.setup {
       title = "Picture-in-Picture",
       floating = true,
     },
+    messages = {
+      bundle_id = "com.apple.MobileSMS",
+      title = ".*",
+      floating = true,
+    },
     signal = {
       bundle_id = "org.whispersystems.signal-desktop",
       title = ".*",
