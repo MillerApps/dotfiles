@@ -11,8 +11,6 @@
       extraSpecialArgs = { inherit inputs; };
 
       sharedModules = [
-        inputs.spicetify-nix.homeManagerModules.default
-
         # Let Home Manager install and manage itself.
         { programs.home-manager.enable = true; }
       ];
