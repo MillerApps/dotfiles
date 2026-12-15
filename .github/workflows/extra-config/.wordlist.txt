@@ -81,3 +81,14 @@ neovim
 spiceify
 tmux
 zellij
+Keybind
+Keybinds
+LSP
+LazyGit
+NvimTree
+Yazi
+backlinks
+breakpoint
+cwd
+keymaps
+quickfix
