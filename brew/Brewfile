@@ -1,6 +1,7 @@
 tap "abue-ammar/tinycast", trusted: true
 tap "anomalyco/tap", trusted: true
 tap "charmbracelet/tap", trusted: true
+tap "crmne/tap"
 tap "ddalcu/mlx-serve", "https://github.com/ddalcu/mlx-serve", trusted: true
 tap "felixkratz/formulae", trusted: true
 tap "fif7y/tap", trusted: { casks: ["pelmet"] }
@@ -14,6 +15,8 @@ tap "steipete/tap", trusted: true
 tap "surgedm/tap", "https://github.com/SurgeDM/homebrew-tap.git", trusted: true
 tap "teddychan/tap"
 tap "theboredteam/boring-notch", trusted: true
+# Simple, modern, secure file encryption
+brew "age"
 # Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
 # Apjanke's fork of the classic cowsay project
@@ -218,6 +221,8 @@ cask "rustdesk"
 cask "signal"
 # Parametric 3D CAD modeller
 cask "solidcraft"
+# Native Spotify client
+cask "crmne/tap/spotifast", trusted: true
 cask "surge-downloader/tap/surge"
 # Real time file synchronisation software
 cask "syncthing-app"
