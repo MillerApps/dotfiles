@@ -59,10 +59,6 @@
         "theboredteam/boring-notch/boring-notch"
         # OpenAI's official ChatGPT desktop app
         "chatgpt"
-        # Anthropic's official Claude AI desktop app
-        "claude"
-        # Terminal-based AI coding assistant
-        "claude-code"
         # OpenAI's coding agent that runs in your terminal
         "codex"
         # Menu bar usage monitor for Codex and Claude
