@@ -29,6 +29,20 @@ paneru.setup {
         width = 5,
       },
     },
+    menu = {
+      enabled = true,
+      colors = { "#FAB387" },
+      descriptor = {
+        style = "hidden",
+      },
+      indicator = {
+        style = "multi",
+        format = "unicode",
+        active_character = "●",
+        inactive_character = "○",
+        font_size = 15.0,
+      },
+    },
   },
 
   bindings = {
