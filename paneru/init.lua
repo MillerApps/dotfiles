@@ -124,22 +124,18 @@ local function equalize(ws, columns)
     return
   end
   local ratio = 1 / math.min(#columns, max_visible_columns)
+  -- Target the focused stack member for native viewport adjustment. Let
+  -- Paneru choose focus on open/close; this snapshot may still name the opener.
   local focused = ws:focused()
-  local refocus = false
   for _, column in ipairs(columns) do
     local target = column[1]
     for _, id in ipairs(column) do
       if id == focused then
         target = id
-        refocus = true
         break
       end
     end
     ws = ws:width(target, ratio)
-  end
-  -- Ask Paneru to realign even when closing a fourth column kept the same widths.
-  if refocus then
-    return ws:focus(focused)
   end
   return ws
 end
