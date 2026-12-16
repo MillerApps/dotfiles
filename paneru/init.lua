@@ -24,7 +24,7 @@ paneru.setup {
   decorations = {
     active = {
       border = {
-        enabled = true,
+        enabled = false, -- Paneru 0.6.1 can leave stale borders after windows close.
         color = "#FAB387", -- Catppuccin Mocha Peach
         width = 5,
       },
