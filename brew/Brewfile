@@ -1,4 +1,3 @@
-tap "abue-ammar/tinycast", trusted: true
 tap "anomalyco/tap", trusted: true
 tap "charmbracelet/tap", trusted: true
 tap "crmne/tap"
@@ -9,6 +8,7 @@ tap "gromgit/brewtils", trusted: true
 tap "lab421/tap"
 tap "millerapps/paneru", "https://github.com/MillerApps/homebrew-paneru", trusted: true
 tap "mkb79/tap"
+tap "mshll/tap"
 tap "nikitabobko/tap", trusted: true
 tap "sheeki03/tap", trusted: true
 tap "steipete/tap", trusted: true
@@ -111,10 +111,6 @@ cask "bazecor"
 cask "theboredteam/boring-notch/boring-notch", trusted: true
 # OpenAI's official ChatGPT desktop app
 cask "chatgpt"
-# Anthropic's official Claude AI desktop app
-cask "claude"
-# Terminal-based AI coding assistant
-cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
 # Menu bar usage monitor for Codex and Claude
@@ -155,6 +151,8 @@ cask "font-roboto-mono-nerd-font"
 cask "lab421/tap/forel", trusted: true
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# On-device AI autocomplete for every app
+cask "mshll/tap/ghostwriter", trusted: true
 # Free and open-source image editor
 cask "gimp"
 # AI teammates that work across your apps and tools
@@ -276,3 +274,6 @@ mas "Proton Pass for Safari", id: 6502835663
 mas "Telegram", id: 747648890
 mas "Termix", id: 6752672071
 mas "Xcode", id: 497799835
+go "github.com/bootdotdev/bootdev"
+go "github.com/arsham/figurine"
+npm "corepack"
