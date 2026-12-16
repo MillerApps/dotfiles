@@ -13,7 +13,7 @@
         "/Applications/Ghostty.app"
         "/Applications/Rex.app"
         "/Applications/Obsidian.app"
-        "/Applications/Hermes.app"
+        "/Applications/Hermes Agent.app"
       ];
       minimize-to-application = true;
       show-recents = false;
