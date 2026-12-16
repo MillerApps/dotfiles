@@ -21,6 +21,16 @@ paneru.setup {
     right = 10,
   },
 
+  decorations = {
+    active = {
+      border = {
+        enabled = true,
+        color = "#FAB387", -- Catppuccin Mocha Peach
+        width = 5,
+      },
+    },
+  },
+
   bindings = {
     ["window fullwidth"] = "alt + ctrl + shift - f",
 
