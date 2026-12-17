@@ -274,6 +274,3 @@ mas "Proton Pass for Safari", id: 6502835663
 mas "Telegram", id: 747648890
 mas "Termix", id: 6752672071
 mas "Xcode", id: 497799835
-go "github.com/bootdotdev/bootdev"
-go "github.com/arsham/figurine"
-npm "corepack"
