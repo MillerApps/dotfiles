@@ -10,7 +10,6 @@
       persistent-apps = [
         "/Applications/Zen.app"
         "/Applications/Signal.app"
-        "/Applications/Ghostty.app"
         "/Applications/Rex.app"
         "/Applications/Obsidian.app"
         "/Applications/Hermes Agent.app"
