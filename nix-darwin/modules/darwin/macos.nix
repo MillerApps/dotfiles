@@ -81,7 +81,7 @@
           # set notification hotkey to F19
           # 163 is the id for the notification center
           "163" = {
-            enabled = true;
+            enabled = false;
             value = {
               # 65535 is the prefix the keys F1-F24 or whatever it reaches
               # 80 is the keycode for F19
