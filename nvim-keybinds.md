@@ -129,5 +129,5 @@ These are available after an LSP attaches to the current buffer.
 | Insert | `<A-j>` | Move current line down and return to insert mode |
 | Insert | `<A-k>` | Move current line up and return to insert mode |
 | Insert | `<A-l>` | Indent current line right and return to insert mode |
-| Insert | `<M-CR>` | Accept Copilot suggestion |
+| Insert | `<M-CR>` | Accept Codex suggestion |
 | Visual | `<leader>fc` | Create a code image with Freeze |

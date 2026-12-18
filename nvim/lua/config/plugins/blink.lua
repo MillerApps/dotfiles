@@ -2,7 +2,7 @@ return {
   {
     'saghen/blink.cmp',
     -- optional: provides snippets for the snippet source
-    dependencies = 'rafamadriz/friendly-snippets',
+    dependencies = { 'rafamadriz/friendly-snippets', 'ribru17/blink-cmp-spell' },
 
     -- use a release tag to download pre-built binaries
     version = '*',
@@ -51,11 +51,31 @@ return {
       -- Default list of enabled providers defined so that you can extend it
       -- elsewhere in your config, without redefining it, due to `opts_extend`
       sources = {
-        default = { 'lsp', 'path', 'snippets', 'buffer' },
+        default = { 'lsp', 'path', 'snippets', 'buffer', 'spell' },
         per_filetype = {
           lua = { inherit_defaults = true, 'lazydev' },
         },
         providers = {
+          spell = {
+            name = 'Spell',
+            module = 'blink-cmp-spell',
+            min_keyword_length = 3,
+            opts = {
+              max_entries = 2,
+              preselect_current_word = false,
+              enable_in_context = function()
+                local ft = vim.bo.filetype
+                local prose = ft == '' or ft == 'text' or ft == 'markdown' or ft == 'gitcommit'
+                local row, col = unpack(vim.api.nvim_win_get_cursor(0))
+                local captures = vim.treesitter.get_captures_at_pos(0, row - 1, math.max(0, col - 1))
+                for _, item in ipairs(captures) do
+                  if item.capture == 'nospell' then return false end
+                  if item.capture == 'spell' or item.capture:match '^comment' then prose = true end
+                end
+                return prose or vim.fn.synIDattr(vim.fn.synID(row, col, 1), 'name'):lower():find('comment') ~= nil
+              end,
+            },
+          },
           lazydev = {
             name = 'LazyDev',
             module = 'lazydev.integrations.blink',

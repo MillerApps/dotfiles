@@ -590,7 +590,7 @@ For a shorter version grouped by daily use, see the [Neovim Keybind Cheat Sheet]
 | Normal | `<C-s>` | Save file |
 | Normal | `<C-x>` | Save and quit |
 | Normal | `<C-q>` | Quit all |
-| Insert | `<M-CR>` | Accept Copilot suggestion |
+| Insert | `<M-CR>` | Accept Codex suggestion |
 | Normal | `<leader>l` | Open `:Lazy` |
 
 ### File Trees and File Managers
