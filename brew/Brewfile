@@ -39,6 +39,8 @@ brew "ffmpeg"
 brew "gowall"
 # Client library for huggingface.co hub
 brew "hf"
+# LLM inference in C/C++
+brew "llama.cpp", args: ["HEAD"]
 # Mac App Store command-line interface
 brew "mas"
 # Deep clean and optimize your Mac
@@ -177,6 +179,8 @@ cask "karabiner-elements"
 cask "keycastr"
 # Utility that shows the latest app updates
 cask "latest"
+# Menu bar app for running local LLMs
+cask "llama-app"
 # Open-source cross-platform alternative to AirDrop
 cask "localsend"
 # Software for Logitech devices
@@ -236,8 +240,6 @@ cask "tor-browser"
 cask "transmission"
 # Virtual machines UI using QEMU
 cask "utm"
-# Application launcher and command palette
-cask "vicinae"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
 cask "vorssaint"
 # Wine wrapper built with SwiftUI
