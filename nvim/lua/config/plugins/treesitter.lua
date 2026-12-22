@@ -3,7 +3,7 @@ return {
     'nvim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
     opts = {
-      ensure_installed = { 'bash', 'c', 'html', 'lua', 'markdown', 'vim', 'vimdoc' },
+      ensure_installed = { 'bash', 'blood', 'c', 'html', 'lua', 'markdown', 'vim', 'vimdoc' },
       -- Autoinstall languages that are not installed
       auto_install = true,
       highlight = {
@@ -16,7 +16,17 @@ return {
       indent = { enable = true, disable = { 'ruby' } },
     },
     config = function(_, opts)
-      -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
+      vim.filetype.add { extension = { blood = 'blood' } }
+      local parsers = require('nvim-treesitter.parsers').get_parser_configs()
+      parsers.blood = {
+        install_info = {
+          url = 'https://github.com/anomalyco/tree-sitter-blood',
+          -- Keep in sync with queries/blood.
+          revision = '53868306130cb4039580b2d12bf9d57684f93ab8',
+          files = { 'src/parser.c', 'src/scanner.c' },
+        },
+        filetype = 'blood',
+      }
 
       ---@diagnostic disable-next-line: missing-fields
       require('nvim-treesitter.configs').setup(opts)
