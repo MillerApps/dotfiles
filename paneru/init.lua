@@ -6,7 +6,11 @@ paneru.setup {
   options = {
     focus_follows_mouse = true,
     mouse_follows_focus = true,
+    -- Keep Studio topmost for Synergy. In macOS, share 8 points of its left
+    -- edge with LG and 7 of its right edge with Sidecar at the bottom corners.
+    -- Sidecar then starts lowest and stays out of horizontal mouse warping.
     horizontal_mouse_warp = 1,
+    horizontal_mouse_warp_lowest_below = true,
   },
 
   -- Clamp the strip to the viewport after a resize or a swipe.

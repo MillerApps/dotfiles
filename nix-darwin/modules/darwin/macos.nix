@@ -40,6 +40,8 @@
 
     CustomUserPreferences = {
       "com.apple.dock" = {
+        # Prevent pointer movement from summoning the Dock on another display.
+        "allow-display-switching" = false;
         persistent-others = [
           {
             tile-data = {
