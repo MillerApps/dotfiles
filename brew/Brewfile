@@ -10,6 +10,7 @@ tap "millerapps/paneru", "https://github.com/MillerApps/homebrew-paneru", truste
 tap "mkb79/tap"
 tap "mshll/tap"
 tap "nikitabobko/tap", trusted: true
+tap "psylar87/tap"
 tap "sheeki03/tap", trusted: true
 tap "steipete/tap", trusted: true
 tap "surgedm/tap", "https://github.com/SurgeDM/homebrew-tap.git", trusted: true
@@ -89,6 +90,8 @@ brew "anomalyco/tap/opencode-v2", trusted: true
 brew "charmbracelet/tap/crush"
 # A window border system for macOS
 brew "felixkratz/formulae/borders", trusted: true
+# Terminal editor for native cron jobs
+brew "psylar87/tap/gotab", trusted: true
 # Grep the GIF. Stick the landing
 brew "steipete/tap/gifgrep"
 # Privacy-focused app for managing your finances
@@ -280,3 +283,5 @@ mas "Proton Pass for Safari", id: 6502835663
 mas "Telegram", id: 747648890
 mas "Termix", id: 6752672071
 mas "Xcode", id: 497799835
+go "github.com/bootdotdev/bootdev"
+go "github.com/arsham/figurine"
