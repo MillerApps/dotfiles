@@ -1,5 +1,6 @@
 AppleSymbolicHotKeys
 CapsLock
+Ctrl
 DownArrow
 FFFF
 ForwardDelete
@@ -19,6 +20,7 @@ Nixos
 Nixpkgs
 PageDown
 PageUp
+Paneru
 Pedersen
 RightArrow
 RightBracket
@@ -27,6 +29,7 @@ RightControl
 RightOption
 RightShift
 TODO
+Unstack
 UpArrow
 Vimjoyer
 VolumeDown
