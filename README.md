@@ -16,7 +16,7 @@
 
 [TODO](./TODO.md)
 
-[Neovim Keybind Cheat Sheet](./nvim-keybinds.md)
+[Paneru Keybinds](#paneru-keybinds) · [Neovim Keybind Cheat Sheet](./nvim-keybinds.md)
 
 # Nix-Darwin, Nix-Home-Manager, & Homebrew
 
@@ -60,6 +60,7 @@ How it works:
 	- [Function Key Codes](#function-key-codes)
 	- [Easier way](#easier-way)
 	- [Nix Configuration Example](#nix-configuration-example)
+- [Paneru Keybinds](#paneru-keybinds)
 - [Neovim Keybind Cheat Sheet](./nvim-keybinds.md)
 - [Neovim Keybinds](#neovim-keybinds)
 	- [Core Editing and Navigation](#core-editing-and-navigation)
@@ -555,6 +556,33 @@ This process captures:
   };
 };
 ```
+
+## Paneru Keybinds
+
+Hold **Alt (Option) + Ctrl** and press a key below. Add **Shift** for the right-hand column.
+
+| Key | Alt + Ctrl | Alt + Ctrl + Shift |
+|---|---|---|
+| `1` / `2` / `3` | Switch workspace on the active monitor | Move the focused window to that workspace and follow it |
+| `Tab` | Cycle monitors: Studio → LG → Sidecar → Studio | Move the focused window to the next monitor |
+| `A` | — | Move to Studio Display |
+| `B` | — | Move to LG |
+| `C` | — | Move to Sidecar |
+| `H` / `L` | Focus left / right | Swap left / right |
+| `J` / `K` | Focus down / up within a stack | Swap down / up within a stack |
+| `;` | Unstack into a new column on the right | Stack onto the window to the left |
+| `,` | Toggle vertical stack / tabbed view | — |
+| `F` | Toggle tiled / floating | Toggle full column width |
+| `-` / `=` | — | Shrink / grow the column |
+| `\` | Equalize column widths | — |
+| `/` | Toggle overview | — |
+
+**Try a stack:** Focus the right of two tiled windows and press `Alt + Ctrl + Shift + ;`.
+Press `Alt + Ctrl + ,` to show one window at a time, then `Alt + Ctrl + J` or `K` to switch between them.
+
+**Mouse travel:** Move horizontally between Studio and LG. Move down through Studio’s bottom center to reach Sidecar, or up through Sidecar’s top edge to return. In macOS Displays, keep Sidecar centered below LG so the Dock stays on Studio.
+
+[Paneru configuration](./paneru/init.lua)
 
 ## Neovim Keybinds
 

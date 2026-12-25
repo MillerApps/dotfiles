@@ -6,9 +6,9 @@ paneru.setup {
   options = {
     focus_follows_mouse = true,
     mouse_follows_focus = true,
-    -- Keep Studio topmost for Synergy. In macOS, share 8 points of its left
-    -- edge with LG and 7 of its right edge with Sidecar at the bottom corners.
-    -- Sidecar then starts lowest and stays out of horizontal mouse warping.
+    -- Keep Studio topmost for Synergy, sharing 8 points of its left edge
+    -- with LG. Center Sidecar below LG, clear of both bottom-right corners
+    -- where Paneru parks hidden windows. Only Studio and LG warp horizontally.
     horizontal_mouse_warp = 1,
     horizontal_mouse_warp_lowest_below = true,
   },
@@ -49,9 +49,11 @@ paneru.setup {
     },
   },
 
+  -- Display shortcuts live below: Tab and Shift+A/B/C need live display IDs.
   bindings = {
     ["window fullwidth"] = "alt + ctrl + shift - f",
 
+    -- H/L move between columns, J/K within a stack. Add Shift to swap.
     ["window focus west"] = "alt + ctrl - h",
     ["window focus south"] = "alt + ctrl - j",
     ["window focus north"] = "alt + ctrl - k",
@@ -65,26 +67,26 @@ paneru.setup {
     ["window step shrink"] = "alt + ctrl + shift - minus",
     ["window step grow"] = "alt + ctrl + shift - equal",
 
+    -- Virtual workspaces on the active display.
     ["window virtualnum 1"] = "alt + ctrl - 1",
     ["window virtualnum 2"] = "alt + ctrl - 2",
     ["window virtualnum 3"] = "alt + ctrl - 3",
-    ["window virtualnum 4"] = "alt + ctrl - a",
-    ["window virtualnum 5"] = "alt + ctrl - b",
 
     ["window virtualmovenum 1"] = "alt + ctrl + shift - 1",
     ["window virtualmovenum 2"] = "alt + ctrl + shift - 2",
     ["window virtualmovenum 3"] = "alt + ctrl + shift - 3",
-    ["window virtualmovenum 4"] = "alt + ctrl + shift - a",
-    ["window virtualmovenum 5"] = "alt + ctrl + shift - b",
 
     ["window manage"] = "alt + ctrl - f",
+    -- Stack onto the left column; unstack into a new column on the right.
+    -- Comma shows one member at a time without breaking up the stack.
     ["window stack"] = "alt + ctrl + shift - semicolon",
+    ["window unstack"] = "alt + ctrl - semicolon",
     ["window tabbeddisplay"] = "alt + ctrl - comma",
     ["overview"] = "alt + ctrl - slash",
-    ["window virtual north"] = "alt + ctrl - tab",
-    ["window nextdisplay"] = "alt + ctrl + shift - tab",
   },
 
+  -- Keep chat and utility windows out of the scrolling columns. Only Zen's
+  -- picture-in-picture window floats; regular browser windows still tile.
   windows = {
     zen_pip = {
       bundle_id = "app.zen-browser.zen",
@@ -123,10 +125,140 @@ paneru.setup {
   },
 }
 
+-- An empty or floating-only display can have the pointer without Paneru focus.
+local ffi = require("ffi")
+ffi.cdef[[
+  typedef struct { double x, y; } PaneruPoint;
+  void *CGEventCreate(void *source);
+  PaneruPoint CGEventGetLocation(void *event);
+  int CGWarpMouseCursorPosition(PaneruPoint point);
+  void CFRelease(const void *object);
+]]
+local function pointer_position()
+  local event = ffi.C.CGEventCreate(nil)
+  if event == nil then
+    return
+  end
+  local point = ffi.C.CGEventGetLocation(event)
+  ffi.C.CFRelease(event)
+  return point
+end
+
+-- Match by arrangement because macOS display IDs can change on reconnect.
+local function display_key(d)
+  if d.x == 0 then
+    return "a" -- Studio (primary)
+  elseif d.x + d.width == 0 then
+    return "b" -- LG touches Studio's left edge
+  elseif d.x + d.width < 0 then
+    return "c" -- Sidecar centered below LG
+  end
+end
+
+for _, key in ipairs({ "a", "b", "c" }) do
+  paneru.bind("alt + ctrl + shift - " .. key, function(ws)
+    for _, display in ipairs(ws:displays()) do
+      if display_key(display) == key and not display.active then
+        paneru.run("window displaymove " .. display.id)
+        return
+      end
+    end
+  end)
+end
+
+-- Leave the Dock on Studio. Cross its bottom pixel, below the Dock icons,
+-- to reach Sidecar. Catch upward crossings into LG even on fast movements.
+local last_x, last_y
+paneru.on("mouse_moved", function(event, ws)
+  local x, y = event.x, event.y
+  local px, py = last_x, last_y
+  last_x, last_y = x, y
+  if not py or y == py then
+    return
+  end
+  local displays = ws:displays()
+  if #displays ~= 3 then
+    return
+  end
+  local studio, lg, sidecar
+  for _, d in ipairs(displays) do
+    local key = display_key(d)
+    if key == "a" then
+      studio = d
+    elseif key == "b" then
+      lg = d
+    elseif key == "c" then
+      sidecar = d
+    end
+  end
+  if not studio or not lg or not sidecar or sidecar.y < lg.y + lg.height then
+    return
+  end
+  -- Paneru omits each menu bar. LG's bottom is Sidecar's physical top.
+  local bottom = studio.y + studio.height
+  local top = lg.y + lg.height
+  -- Map a Sidecar-wide span at Studio's bottom center onto Sidecar 1:1.
+  -- Land 8 points inside Sidecar or 100 above Studio's edge to clear the Dock.
+  local left = (studio.width - sidecar.width) / 2
+  local tx, ty
+  if y >= bottom - 1 and y < bottom and py < bottom - 1
+      and x >= left and x < left + sidecar.width then
+    tx, ty = sidecar.x + x - left, sidecar.y + 8
+  -- Ignore jumps that land 400+ points into LG, such as cycling displays.
+  elseif py >= top and py < sidecar.y + sidecar.height and y < top
+      and px >= sidecar.x and px < sidecar.x + sidecar.width
+      and top - y < 400 then
+    tx, ty = left + px - sidecar.x, bottom - 100
+  end
+  if tx then
+    ffi.C.CGWarpMouseCursorPosition(ffi.new("PaneruPoint", tx, ty))
+    -- Start the next crossing check at the landing point to avoid bouncing.
+    last_x, last_y = tx, ty
+  end
+end)
+
+-- Cycle top to bottom: Studio, LG, Sidecar. IDs can change on reconnect.
+local function cycle_display(move)
+  return function(ws)
+    local displays = ws:displays()
+    if #displays < 2 then
+      return
+    end
+    table.sort(displays, function(a, b)
+      return a.y < b.y or (a.y == b.y and a.x < b.x)
+    end)
+    local current, pointer
+    local point = not move and pointer_position()
+    for index, display in ipairs(displays) do
+      if display.active then
+        current = index
+      end
+      if point and point.x >= display.x and point.x < display.x + display.width
+          and point.y >= display.y and point.y < display.y + display.height then
+        pointer = index
+      end
+    end
+
+    -- Tab starts at the pointer. Shift+Tab follows the focused window's display.
+    local origin = pointer or current
+    if not origin then
+      return
+    end
+    -- Paneru's nextdisplay picks the first other display, not a full cycle.
+    local target = displays[origin % #displays + 1]
+    paneru.run((move and "window displaymove " or "mouse display ") .. target.id)
+  end
+end
+
+paneru.bind("alt + ctrl - tab", cycle_display(false))
+paneru.bind("alt + ctrl + shift - tab", cycle_display(true))
+
 local function equalize(ws, columns)
   if #columns == 0 then
     return
   end
+  -- One column fills the screen, two split it, and three or more scroll
+  -- at one-third width with the default max_visible_columns of 3.
   local ratio = 1 / math.min(#columns, max_visible_columns)
   -- Target the focused stack member for native viewport adjustment. Let
   -- Paneru choose focus on open/close; this snapshot may still name the opener.
@@ -157,6 +289,7 @@ local function equalize_on_change(_, ws)
     return
   end
 
+  -- Each display has its own workspace 1, 2 and 3.
   local key
   for _, display in ipairs(ws:displays()) do
     if display.active then
@@ -169,6 +302,8 @@ local function equalize_on_change(_, ws)
   end
 
   local columns = ws:columns()
+  -- Sort both levels so swapping columns or reordering a stack keeps manual
+  -- widths. Adding, removing or regrouping windows triggers equalization.
   local groups = {}
   for i, column in ipairs(columns) do
     table.sort(column)
