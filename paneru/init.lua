@@ -169,7 +169,7 @@ end
 -- Leave the Dock on Studio. Cross its bottom pixel, below the Dock icons,
 -- to reach Sidecar. Catch upward crossings into LG even on fast movements.
 local last_x, last_y
-paneru.on("mouse_moved", function(event, ws)
+local function warp_sidecar(event, ws)
   local x, y = event.x, event.y
   local px, py = last_x, last_y
   last_x, last_y = x, y
@@ -215,7 +215,11 @@ paneru.on("mouse_moved", function(event, ws)
     -- Start the next crossing check at the landing point to avoid bouncing.
     last_x, last_y = tx, ty
   end
-end)
+end
+
+-- Paneru sends drag events instead of mouse moves while a button is held.
+paneru.on("mouse_moved", warp_sidecar)
+paneru.on("mouse_dragged", warp_sidecar)
 
 -- Cycle top to bottom: Studio, LG, Sidecar. IDs can change on reconnect.
 local function cycle_display(move)
