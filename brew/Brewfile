@@ -30,6 +30,8 @@ brew "doggo"
 brew "duf"
 # Utility for exporting data from Ente and decrypt the export from Ente Auth
 brew "ente-cli"
+# Command-line tool to interact with exercism.io
+brew "exercism"
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
 # Simple, fast and user-friendly alternative to find
