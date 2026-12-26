@@ -580,7 +580,7 @@ Hold **Alt (Option) + Ctrl** and press a key below. Add **Shift** for the right-
 **Try a stack:** Focus the right of two tiled windows and press `Alt + Ctrl + Shift + ;`.
 Press `Alt + Ctrl + ,` to show one window at a time, then `Alt + Ctrl + J` or `K` to switch between them.
 
-**Mouse travel:** Move horizontally between Studio and LG. Move down through the bottom center of Studio to reach Sidecar, or up through the top edge of Sidecar to return. In macOS Displays, keep Sidecar centered below LG so the Dock stays on Studio.
+**Mouse travel:** Move horizontally between Studio and LG. With the Dock always visible, move down through the bottom center of Studio to reach Sidecar immediately. With auto-hide on, stop there to reveal the Dock or keep pushing down for 400 ms to cross. Dragged windows cross immediately in either mode. Move up through the top edge of Sidecar to return. In macOS Displays, keep Sidecar centered below LG so the Dock stays on Studio.
 
 [Paneru configuration](./paneru/init.lua)
 

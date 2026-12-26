@@ -132,6 +132,10 @@ ffi.cdef[[
   void *CGEventCreate(void *source);
   PaneruPoint CGEventGetLocation(void *event);
   int CGWarpMouseCursorPosition(PaneruPoint point);
+  double CFAbsoluteTimeGetCurrent(void);
+  const void *CFStringCreateWithCString(const void *allocator, const char *text, unsigned int encoding);
+  unsigned char CFPreferencesAppSynchronize(const void *app);
+  unsigned char CFPreferencesGetAppBooleanValue(const void *key, const void *app, unsigned char *valid);
   void CFRelease(const void *object);
 ]]
 local function pointer_position()
@@ -166,14 +170,28 @@ for _, key in ipairs({ "a", "b", "c" }) do
   end)
 end
 
--- Leave the Dock on Studio. Cross its bottom pixel, below the Dock icons,
--- to reach Sidecar. Catch upward crossings into LG even on fast movements.
+-- Read the current Dock setting on entry so Cmd+Option+D needs no reload.
+local function preference_string(text)
+  local utf8 = 0x08000100
+  return ffi.gc(ffi.C.CFStringCreateWithCString(nil, text, utf8), ffi.C.CFRelease)
+end
+local dock_app = preference_string("com.apple.dock")
+local autohide_key = preference_string("autohide")
+local function dock_autohides()
+  ffi.C.CFPreferencesAppSynchronize(dock_app)
+  return ffi.C.CFPreferencesGetAppBooleanValue(autohide_key, dock_app, nil) ~= 0
+end
+
+-- Let a hidden Dock appear before crossing to Sidecar. At the screen edge macOS
+-- clamps y, so a continued push sends more events at the same position.
+local dock_reveal_seconds = 0.4
+local edge_since, edge_x
 local last_x, last_y
 local function warp_sidecar(event, ws)
   local x, y = event.x, event.y
   local px, py = last_x, last_y
   last_x, last_y = x, y
-  if not py or y == py then
+  if not py or (y == py and not edge_since and event.type ~= "mouse_dragged") then
     return
   end
   local displays = ws:displays()
@@ -201,8 +219,21 @@ local function warp_sidecar(event, ws)
   -- Land 8 points inside Sidecar or 100 above Studio's edge to clear the Dock.
   local left = (studio.width - sidecar.width) / 2
   local tx, ty
-  if y >= bottom - 1 and y < bottom and py < bottom - 1
-      and x >= left and x < left + sidecar.width then
+  local at_edge = y >= bottom - 1 and y < bottom and x >= left and x < left + sidecar.width
+  if not at_edge then
+    edge_since = nil
+  elseif event.type ~= "mouse_dragged" and (edge_since or dock_autohides()) then
+    local now = ffi.C.CFAbsoluteTimeGetCurrent()
+    -- Sliding along the Dock to pick an icon should never count as a push.
+    if not edge_since or math.abs(x - edge_x) > 12 then
+      edge_since, edge_x = now, x
+    end
+    if now - edge_since < dock_reveal_seconds or x ~= px then
+      return
+    end
+  end
+  if at_edge then
+    edge_since = nil
     tx, ty = sidecar.x + x - left, sidecar.y + 8
   -- Ignore jumps that land 400+ points into LG, such as cycling displays.
   elseif py >= top and py < sidecar.y + sidecar.height and y < top
