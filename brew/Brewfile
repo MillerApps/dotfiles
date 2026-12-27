@@ -52,6 +52,8 @@ brew "mole"
 brew "nmap"
 # Manage multiple Node.js versions
 brew "nvm"
+# OpenBSD freely-licensed SSH connectivity tools
+brew "openssh"
 # Command-line tool to view objects (JSON/YAML/TOML) in TUI tree widget
 brew "otree"
 # Sliding, tiling window manager for MacOS

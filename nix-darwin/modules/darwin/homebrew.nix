@@ -22,6 +22,7 @@
         "tlrc"
         "taproom"
         "nmap"
+        "openssh"
       ];
       taps = [
         "FelixKratz/formulae"
