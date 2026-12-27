@@ -41,6 +41,9 @@ source $ZSH/oh-my-zsh.sh
 export PATH="/opt/homebrew/bin:$PATH"
 export PATH="/opt/homebrew/sbin:$PATH"
 
+# Prefer Homebrew OpenSSH
+export PATH="/opt/homebrew/opt/openssh/bin:$PATH"
+
 # Note: Sets default ediotr to NeoVim
 export VISUAL=nvim; export EDITOR="$VISUAL"
 
