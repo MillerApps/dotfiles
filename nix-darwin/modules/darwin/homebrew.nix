@@ -23,12 +23,18 @@
         "taproom"
         "nmap"
         "openssh"
+        "tsilenzio/tap/sidecarctl"
+        {
+          name = "sleepwatcher";
+          start_service = true;
+        }
       ];
       taps = [
         "FelixKratz/formulae"
         "nikitabobko/tap"
         "steipete/tap"
         "theboredteam/boring-notch"
+        "tsilenzio/tap"
       ];
       masApps = {
         "ExcalidrawZ" = 6636493997;

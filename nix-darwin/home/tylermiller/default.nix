@@ -4,11 +4,17 @@
   config,
   inputs,
   lib,
+  pkgs,
   ...
 }: let
   # `self` points to the directory containing flake.nix (nix-darwin/)
   # When using home-manager as a nix-darwin module, we inherit it from inputs
   inherit (inputs) self;
+
+  sidecarUSB = pkgs.runCommandCC "sidecar-usb" {nativeBuildInputs = [pkgs.swift];} ''
+    swiftc -O -swift-version 6 -target ${pkgs.stdenv.hostPlatform.swift.triple} \
+      ${../../../script/sidecar-usb.swift} -o "$out"
+  '';
 in {
   # Import the individual programs (git, neovim) which are in their own
   # nix files for organization and modularity. If there is a better way to do this
@@ -18,6 +24,33 @@ in {
     ./cli/default.nix
     ./shell/default.nix
   ];
+
+  # Use the same hooks as SleepWatcher when an iPad is plugged in or unplugged.
+  launchd.agents.sidecar-usb = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "${sidecarUSB}"
+        "${config.home.homeDirectory}/.wakeup"
+        "${config.home.homeDirectory}/.sleep"
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
+    };
+  };
+
+  # Wake and USB events share one reconnect job. launchd runs one copy at a time.
+  launchd.agents.sidecar-reconnect = {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "${config.home.homeDirectory}/.wakeup"
+        "--reconnect"
+      ];
+      # A quick sleep/wake cycle can fall inside launchd's default 10-second delay.
+      ThrottleInterval = 1;
+    };
+  };
 
   home = {
     # This value determines the Home Manager release that your
@@ -46,6 +79,14 @@ in {
       # Possible fix is to run `nix-collect-garbage -d` to clear
       # nix cache
       ".zshrc".source = self + "/../.zshrc";
+      ".sleep" = {
+        source = self + "/../script/sleep.sh";
+        executable = true;
+      };
+      ".wakeup" = {
+        source = self + "/../script/wakeup.sh";
+        executable = true;
+      };
       ".config/ghostty".source = self + "/../ghostty";
       ".config/paneru".source = self + "/../paneru";
       ".p10k.zsh".source = self + "/../.p10k.zsh";
