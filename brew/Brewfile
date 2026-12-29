@@ -16,6 +16,7 @@ tap "steipete/tap", trusted: true
 tap "surgedm/tap", "https://github.com/SurgeDM/homebrew-tap.git", trusted: true
 tap "teddychan/tap"
 tap "theboredteam/boring-notch", trusted: true
+tap "tsilenzio/tap"
 # Simple, modern, secure file encryption
 brew "age"
 # Container runtimes on MacOS (and Linux) with minimal setup
@@ -72,6 +73,8 @@ brew "ruby"
 brew "sherlock"
 # Prints a steam locomotive if you type sl instead of ls
 brew "sl"
+# Monitors sleep, wakeup, and idleness of a Mac
+brew "sleepwatcher"
 # Cross-platform application to monitor your network traffic
 brew "sniffnet"
 # Modern and pretty fancy file manager for the terminal
@@ -98,6 +101,8 @@ brew "felixkratz/formulae/borders", trusted: true
 brew "psylar87/tap/gotab", trusted: true
 # Grep the GIF. Stick the landing
 brew "steipete/tap/gifgrep"
+# Start and stop Sidecar sessions to an iPad from the command-line
+brew "tsilenzio/tap/sidecarctl", trusted: true
 # Privacy-focused app for managing your finances
 cask "actual"
 # Apple TV Aerial screensaver
