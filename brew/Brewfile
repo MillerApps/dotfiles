@@ -240,6 +240,8 @@ cask "solidcraft"
 # Native Spotify client
 cask "crmne/tap/spotifast", trusted: true
 cask "surge-downloader/tap/surge"
+# Keyboard launcher for apps, files, and clipboard history
+cask "anomalyco/tap/switchblade", trusted: true
 # Real time file synchronisation software
 cask "syncthing-app"
 # Mesh VPN based on WireGuard
