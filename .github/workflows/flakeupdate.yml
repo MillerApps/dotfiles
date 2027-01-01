@@ -11,16 +11,16 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Nix
-        uses: DeterminateSystems/nix-installer-action@95f009f8cba987d36d7e3396d29de81b2883654a
+        uses: DeterminateSystems/nix-installer-action@c8249a3f7a40404c74628cf4686960563414c544
 
       - name: Update Lockfile
         working-directory: ./nix-darwin # Ensure correct directory
         run: nix flake update
 
       - name: Commit and Push
-        uses: endbug/add-and-commit@v9
+        uses: endbug/add-and-commit@v11
         with:
           message: "chore: update flake inputs"
