@@ -76,6 +76,13 @@
       # useful link for reference: https://gist.github.com/jimratliff/227088cc936065598bedfd91c360334e
       "com.apple.symbolichotkeys" = {
         AppleSymbolicHotKeys = {
+          # Free the macOS screenshot shortcuts for the screenshot app
+          "28".enabled = false; # Cmd+Shift+3: full screen
+          "29".enabled = false; # Cmd+Ctrl+Shift+3: full screen to clipboard
+          "30".enabled = false; # Cmd+Shift+4: selection or window
+          "31".enabled = false; # Cmd+Ctrl+Shift+4: selection or window to clipboard
+          "184".enabled = false; # Cmd+Shift+5: screenshot and recording toolbar
+
           # Disable spotlight hotkey
           "64" = {
             enabled = false;
