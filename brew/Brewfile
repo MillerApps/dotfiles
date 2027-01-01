@@ -177,8 +177,6 @@ cask "grok-bot"
 cask "helium-browser"
 # Open-source desktop AI agent
 cask "hermes-desktop"
-# Local voice dictation
-cask "anomalyco/tap/hex", trusted: true
 # Homebrew's official GUI
 cask "homebrew-app"
 # Keyboard shortcuts for every button on your screen
