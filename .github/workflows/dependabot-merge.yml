@@ -1,0 +1,44 @@
+name: Merge Dependabot Actions updates
+
+on:
+  workflow_run:
+    workflows: ["Check Nix Configurations"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+  checks: read
+  statuses: read
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/github_actions/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Keep this privileged workflow on main; never check out the PR.
+      - name: Verify the PR, wait for remaining checks, and squash merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh api --method GET "repos/$GH_REPO/pulls" \
+            -f state=open -f base=main -f head="${GITHUB_REPOSITORY_OWNER}:${HEAD_BRANCH}" |
+            jq -r --arg sha "$HEAD_SHA" --arg repo "$GH_REPO" '
+              .[] | select(.user.login == "dependabot[bot]" and
+                           .head.repo.full_name == $repo and .head.sha == $sha and
+                           .draft == false) | .number')
+          if [[ -z "$pr" ]]; then
+            echo "No matching open Dependabot PR for this commit."
+            exit 0
+          fi
+          gh pr checks "$pr" --watch --fail-fast
+          gh pr merge "$pr" --squash --match-head-commit "$HEAD_SHA"
