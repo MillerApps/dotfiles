@@ -314,8 +314,8 @@ local function equalize(ws, columns, display)
   -- One column fills the screen, two split it, and three or more scroll
   -- at one-third width with the default max_visible_columns of 3.
   local ratio = 1 / math.min(#columns, max_visible_columns)
-  -- Manual equalization always reapplies every column. On automatic changes
-  -- even a redundant :width can reshuffle the strip or queue a focused resize.
+  -- Only additions use the width shortcut. After a close, a snapshot can
+  -- still show a target width that won't survive the native reshuffle.
   local width = display and automatic_width(display, ratio)
   -- Target the focused stack member for native viewport adjustment. Let
   -- Paneru choose focus on open/close; this snapshot may still name the opener.
@@ -373,18 +373,23 @@ local function equalize_on_change(_, ws)
   local columns = ws:columns()
   -- Sort both levels so swapping columns or reordering a stack keeps manual
   -- widths. Adding, removing or regrouping windows triggers equalization.
-  local groups = {}
+  local groups, count = {}, 0
   for i, column in ipairs(columns) do
+    count = count + #column
     table.sort(column)
     groups[i] = table.concat(column, ",")
   end
   table.sort(groups)
   local layout = table.concat(groups, "|")
-  if layouts[key] == layout then
+  local previous = layouts[key]
+  if previous and previous.layout == layout then
     return
   end
-  local result = equalize(ws, columns, active)
-  layouts[key] = layout
+  -- Focus or move can report the new layout before window_destroyed.
+  -- Compare membership counts instead of relying on event order.
+  local added = previous and count > previous.count
+  local result = equalize(ws, columns, added and active)
+  layouts[key] = { layout = layout, count = count }
   return result
 end
 
