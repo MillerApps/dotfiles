@@ -136,8 +136,6 @@ ffi.cdef[[
   const void *CFStringCreateWithCString(const void *allocator, const char *text, unsigned int encoding);
   unsigned char CFPreferencesAppSynchronize(const void *app);
   unsigned char CFPreferencesGetAppBooleanValue(const void *key, const void *app, unsigned char *valid);
-  const void *CFPreferencesCopyAppValue(const void *key, const void *app);
-  unsigned char CFEqual(const void *a, const void *b);
   void CFRelease(const void *object);
 ]]
 local function pointer_position()
@@ -290,58 +288,27 @@ end
 paneru.bind("alt + ctrl - tab", cycle_display(false))
 paneru.bind("alt + ctrl + shift - tab", cycle_display(true))
 
--- ws:displays() excludes the menu bar but includes the Dock. With a side
--- Dock its reserved width is unknown to Lua, so let Paneru size every column.
-local orientation_key = preference_string("orientation")
-local bottom_dock = preference_string("bottom")
-local function automatic_width(display, ratio)
-  local orientation = ffi.C.CFPreferencesCopyAppValue(orientation_key, dock_app)
-  if orientation == nil then
-    return
-  end
-  local bottom = ffi.C.CFEqual(orientation, bottom_dock) ~= 0
-  ffi.C.CFRelease(orientation)
-  if bottom then
-    local padding = paneru.config.padding
-    return math.floor((display.width - padding.left - padding.right) * ratio + 0.5)
-  end
-end
-
-local function equalize(ws, columns, display)
+local function equalize(ws, columns)
   if #columns == 0 then
     return
   end
   -- One column fills the screen, two split it, and three or more scroll
   -- at one-third width with the default max_visible_columns of 3.
   local ratio = 1 / math.min(#columns, max_visible_columns)
-  -- Only additions use the width shortcut. After a close, a snapshot can
-  -- still show a target width that won't survive the native reshuffle.
-  local width = display and automatic_width(display, ratio)
   -- Target the focused stack member for native viewport adjustment. Let
   -- Paneru choose focus on open/close; this snapshot may still name the opener.
   local focused = ws:focused()
-  local changed = false
   for _, column in ipairs(columns) do
     local target = column[1]
-    local resize = not width
     for _, id in ipairs(column) do
       if id == focused then
         target = id
-      end
-      if not resize then
-        local window = ws:window(id)
-        local frame = window and window.frame
-        resize = type(frame) ~= "table" or frame.width ~= width
+        break
       end
     end
-    if resize then
-      ws = ws:width(target, ratio)
-      changed = true
-    end
+    ws = ws:width(target, ratio)
   end
-  if changed then
-    return ws
-  end
+  return ws
 end
 
 paneru.bind("alt + ctrl - backslash", function(ws)
@@ -358,10 +325,9 @@ local function equalize_on_change(_, ws)
   end
 
   -- Each display has its own workspace 1, 2 and 3.
-  local key, active
+  local key
   for _, display in ipairs(ws:displays()) do
     if display.active then
-      active = display
       key = display.id .. ":" .. workspace
       break
     end
@@ -373,24 +339,18 @@ local function equalize_on_change(_, ws)
   local columns = ws:columns()
   -- Sort both levels so swapping columns or reordering a stack keeps manual
   -- widths. Adding, removing or regrouping windows triggers equalization.
-  local groups, count = {}, 0
+  local groups = {}
   for i, column in ipairs(columns) do
-    count = count + #column
     table.sort(column)
     groups[i] = table.concat(column, ",")
   end
   table.sort(groups)
   local layout = table.concat(groups, "|")
-  local previous = layouts[key]
-  if previous and previous.layout == layout then
+  if layouts[key] == layout then
     return
   end
-  -- Focus or move can report the new layout before window_destroyed.
-  -- Compare membership counts instead of relying on event order.
-  local added = previous and count > previous.count
-  local result = equalize(ws, columns, added and active)
-  layouts[key] = { layout = layout, count = count }
-  return result
+  layouts[key] = layout
+  return equalize(ws, columns)
 end
 
 paneru.on("window_spawned", equalize_on_change)
